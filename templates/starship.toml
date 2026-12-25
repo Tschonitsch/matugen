@@ -1,0 +1,139 @@
+# ---------- BASE ----------
+add_newline = true
+
+# ---------- BASE COLORS ----------
+# bg = "{{colors.background.default.hex}}"
+# fg = "{{colors.on_background.default.hex}}"
+
+# ---------- PRIMARY ----------
+# primary = "{{colors.primary.default.hex}}"
+# on_primary = "{{colors.on_primary.default.hex}}"
+# primary_container = "{{colors.primary_container.default.hex}}"
+# on_primary_container = "{{colors.on_primary_container.default.hex}}"
+# inverse_primary = "{{colors.inverse_primary.default.hex}}"
+
+# ---------- SECONDARY ----------
+# secondary = "{{colors.secondary.default.hex}}"
+# on_secondary = "{{colors.on_secondary.default.hex}}"
+# secondary_container = "{{colors.secondary_container.default.hex}}"
+# on_secondary_container = "{{colors.on_secondary_container.default.hex}}"
+
+# ---------- TERTIARY ----------
+# tertiary = "{{colors.tertiary.default.hex}}"
+# on_tertiary = "{{colors.on_tertiary.default.hex}}"
+# tertiary_container = "{{colors.tertiary_container.default.hex}}"
+# on_tertiary_container = "{{colors.on_tertiary_container.default.hex}}"
+
+# ---------- SURFACE ----------
+# surface = "{{colors.surface.default.hex}}"
+# on_surface = "{{colors.on_surface.default.hex}}"
+# surface_variant = "{{colors.surface_variant.default.hex}}"
+# on_surface_variant = "{{colors.on_surface_variant.default.hex}}"
+# inverse_surface = "{{colors.inverse_surface.default.hex}}"
+# inverse_on_surface = "{{colors.inverse_on_surface.default.hex}}"
+
+# ---------- ERROR ----------
+# error = "{{colors.error.default.hex}}"
+# on_error = "{{colors.on_error.default.hex}}"
+# error_container = "{{colors.error_container.default.hex}}"
+# on_error_container = "{{colors.on_error_container.default.hex}}"
+
+# ---------- OUTLINE ----------
+# outline = "{{colors.outline.default.hex}}"
+# outline_variant = "{{colors.outline_variant.default.hex}}"
+
+# ---------- Format ----------
+format = """
+[╭─](fg:{{colors.primary.default.hex}})\
+$username\
+$directory\
+$git_branch\
+$git_status\
+[](fg:{{colors.primary_container.default.hex}} bg:{{colors.background.default.hex}})\
+$fill\
+[](fg:{{colors.secondary_container.default.hex}})\
+$cmd_duration\
+${env_var.STARSHIP_VIM_MODE}\
+$time\
+\n[╰─](fg:{{colors.primary.default.hex}})$character"""
+
+right_format = ""
+
+[fill]
+symbol = " "
+# ---------- Format ----------
+
+# ---------- Username ----------
+[username]
+show_always = true
+format = "[](fg:{{colors.primary.default.hex}})[󰣇 $user](bold bg:{{colors.primary.default.hex}} fg:{{colors.on_primary.default.hex}})[](fg:{{colors.primary.default.hex}} bg:{{colors.on_primary.default.hex}})"
+# ---------- Username ----------
+
+[profiles]
+transient = "[──](fg:{{colors.primary.default.hex}})$character"
+
+# ---------- Directory ----------
+[directory]
+format = "[ 󰉋 $path ](bold bg:{{colors.on_primary.default.hex}} fg:{{colors.primary.default.hex}})[](fg:{{colors.on_primary.default.hex}} bg:{{colors.primary_container.default.hex}})"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+read_only = " 󰌾"
+read_only_style = "bg:{{colors.inverse_primary.default.hex}} fg:{{colors.primary.default.hex}}"
+# ---------- Directory ----------
+
+# ---------- Git branch ----------
+[git_branch]
+format = "[ $symbol$branch ](bg:{{colors.primary_container.default.hex}} fg:{{colors.on_primary_container.default.hex}})"
+symbol = "󰊢 "
+# ---------- Git branch ----------
+
+# ---------- Git status ----------
+[git_status]
+format = "([$all_status$ahead_behind](bg:{{colors.primary_container.default.hex}} fg:{{colors.on_primary_container.default.hex}}))"
+
+conflicted = "=${count} "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "$${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+# ---------- Git status ----------
+
+# ---------- Command duration ----------
+[cmd_duration]
+min_time = 500
+show_milliseconds = true
+format = "[ 󰔛 $duration ](bg:{{colors.secondary_container.default.hex}} fg:{{colors.tertiary.default.hex}})"
+# ---------- Command duration ----------
+
+# ---------- Vim mode ----------
+[env_var.STARSHIP_VIM_MODE]
+variable = "STARSHIP_VIM_MODE"
+format = "[](fg:{{colors.on_secondary.default.hex}} bg:{{colors.secondary_container.default.hex}})[ $env_value ](bg:{{colors.on_secondary.default.hex}} fg:{{colors.secondary.default.hex}})"
+# ---------- Vim mode ----------
+
+# ---------- Time ----------
+[time]
+disabled = false
+format = "[](fg:{{colors.secondary.default.hex}} bg:{{colors.on_secondary.default.hex}})[ $time ](bg:{{colors.secondary.default.hex}} fg:{{colors.on_secondary.default.hex}})[](fg:{{colors.secondary.default.hex}})"
+time_format = "%H:%M:%S"
+# ---------- Time ----------
+
+# ---------- Promt character ----------
+[character]
+success_symbol = "[>](bold {{colors.tertiary.default.hex}})"
+error_symbol = "[>](bold {{colors.error.default.hex}})"
+
+# -- vim --
+vimcmd_symbol = "[<](bold {{colors.primary.default.hex}})"
+vimcmd_replace_one_symbol = "[<](bold {{colors.error.default.hex}})"
+vimcmd_replace_symbol = "[<](bold {{colors.error.default.hex}})"
+vimcmd_visual_symbol = "[<](bold {{colors.tertiary.default.hex}})"
+# ---------- Promt character ----------
+
+

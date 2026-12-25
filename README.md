@@ -16,6 +16,10 @@ This configuration currently provides templates for:
 * **Obsidian**
 * **Steam** — Millennium Space Theme
 * **OpenRGB**
+* **Starship**
+* **rmpc**
+* **OpenCode**
+* **Discord** — Vesktop
 
 
 ## OpenRGB

@@ -1,0 +1,265 @@
+//     _____ _                         
+//    |_   _| |                        
+//      | | | |__   ___ _ __ ___   ___ 
+//      | | | '_ \ / _ \ '_ ` _ \ / _ \
+//      | | | | | |  __/ | | | | |  __/
+//      \_/ |_| |_|\___|_| |_| |_|\___|
+
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+
+// ---------- Progress Bar ----------
+    progress_bar: (
+        symbols: ["", "█", "", " ", " "],
+        use_track_when_empty: false,
+    ),
+// ---------- Progress Bar ----------
+
+// ---------- Scrollbar ----------
+    scrollbar: (
+        symbols: [" ", "│", "", ""],
+        track_style: (),
+        ends_style: (),
+        thumb_style: (),
+    ),
+// ---------- Scrollbar ----------
+
+// ---------- Lyrics ----------
+    lyrics: (
+        timestamp: false
+    ),
+// ---------- Lyrics ----------
+    
+// ---------- Symbols ----------
+    symbols: (
+        song: " ",
+        dir: " ",
+        playlist: "󰲸 ",
+        marker: " ",
+        ellipsis: " ",
+        song_style: None,
+        dir_style: None,
+        playlist_style: None,
+    ),
+// ---------- Symbols ----------
+
+// ---------- Cava ----------
+    cava: (
+        bar_symbols: ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'],
+        inverted_bar_symbols: ['▔', '🮂', '🮃', '▀', '🮄', '🮅', '🮆', '█'],
+        bar_width: 2, bar_spacing: 2,
+        orientation: Bottom,
+
+        bar_color: Gradient({
+              0: "{{colors.on_primary.default.hex}}",
+             50: "{{colors.primary_container.default.hex}}",
+            100: "{{colors.primary.default.hex}}",
+        })
+    ),
+// ---------- Cava ----------
+
+// ---------- Browser Song Format ----------
+    browser_song_format: [
+        (kind: Group([(kind: Property(Track)),(kind: Text(" ")),])),
+        (kind: Group([(kind: Property(Artist)),(kind: Text(" - ")),(kind: Property(Title)),]), default: (kind: Property(Filename)))
+    ],
+// ---------- Browser Song Format ----------
+
+// ---------- Song Table Format ----------
+    song_table_format: [
+        (
+            width: "2",
+            alignment: Right,
+            label: "󰔓",
+            prop: (
+                default: (kind: Text(".")),
+                kind: Transform(Replace(content: (kind: Sticker("like")), replacements: [
+                    (match:  "0", replace: (kind: Group([(kind: Text("󰔑"))]))),
+                    (match:  "1", replace: (kind: Group([(kind: Text("󱢶"))]))),
+                    (match:  "2", replace: (kind: Group([(kind: Text("󰔓"))]))),
+                ])),
+            ),
+        ),
+        (
+            width: "2",
+            alignment: Right,
+            label: "󰆙",
+            prop: (
+                kind: Sticker("playCount"),
+                default:(kind: Text(".")),
+            ),
+        ),
+        (
+            width: "1",
+            alignment: Center,
+            label: "│",
+            prop:(
+                kind: Text("│")
+            ),
+        ),
+        (
+            width: "30%",
+            label: "Artist ",
+            prop: (
+                kind: Property(Artist),
+                default: (kind: Text("Unknown Artist"))
+            ),
+        ),
+        (
+            width: "30%",
+            label: "Title ",
+            prop: (
+                kind: Property(Title),
+                default: (kind: Property(Filename),
+                default: (kind: Text("Unknown Title"))),
+            ),
+        ),
+        (
+            width: "30%",
+            label: "Album 󰀥",
+            prop: (
+                kind: Property(Album),
+                default: (kind: Text("Unknown Album"))
+            ),
+        ),
+        (
+
+            width: "10%",
+            alignment: Right,
+            label: "Length ",
+            prop: (
+                kind: Property(Duration),
+                default: (kind: Text("-"))
+            ),
+        ),
+/*
+        (
+            width: "1",
+            alignment: Center,
+            label: "",
+            prop: (
+                default: (kind: Text(".")),
+                kind: Transform(Replace(content: (kind: Sticker("rating")), replacements: [
+                    (match:  "0", replace: (kind: Group([(kind: Text("󰎡"))]))),
+                    (match:  "1", replace: (kind: Group([(kind: Text("󰎤"))]))),
+                    (match:  "2", replace: (kind: Group([(kind: Text("󰎧"))]))),
+                    (match:  "3", replace: (kind: Group([(kind: Text("󰎪"))]))),
+                    (match:  "4", replace: (kind: Group([(kind: Text("󰎭"))]))),
+                    (match:  "5", replace: (kind: Group([(kind: Text("󰎱"))]))),
+                    (match:  "6", replace: (kind: Group([(kind: Text("󰎳"))]))),
+                    (match:  "7", replace: (kind: Group([(kind: Text("󰎶"))]))),
+                    (match:  "8", replace: (kind: Group([(kind: Text("󰎹"))]))),
+                    (match:  "9", replace: (kind: Group([(kind: Text("󰎼"))]))),
+                    (match: "10", replace: (kind: Group([(kind: Text("󰽽"))]))),
+                ])),
+            ),
+        ),
+*/
+    ],
+// ---------- Song Table Format ----------
+
+// ---------- Layout ----------
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            (
+                size: "100%",
+                borders: "NONE",
+                pane: Pane(TabContent),
+            ),
+        ],
+    ),
+// ---------- Layout ----------
+
+
+// ---------- Header ----------
+    header: (
+
+        // ---------- Rows ----------
+        rows: [
+            // ---------- Row1 ----------
+            (
+                left: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Status(Elapsed))),
+                    (kind: Text(" / "), style: (fg: "blue")),
+                    (kind: Property(Status(Duration))),
+                    (kind: Text(" 󱦟")),
+                    (kind: Text(" ]"), style: (fg: "blue")),
+                ],
+                center: [
+                    (kind: Property(Song(Title)), default: (kind: Text("Unknown Song"))),
+                ],
+                right: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Status(RepeatV2(on_label: " ", off_label: " ", on_style: (fg: "blue"), oneshot_style: (fg: "blue"),)))),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Status(RandomV2(on_label: " ", off_label: " ", on_style: (fg: "blue"), oneshot_style: (fg: "blue"),)))),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Status(ConsumeV2(on_label: "󰮯 ", off_label: "󰮯 ", oneshot_label: "󰮯 󰎦", on_style: (fg: "blue"), oneshot_style: (fg: "blue"),)))),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Status(SingleV2(on_label: "󰎤 ", off_label: "󰎦 ", oneshot_label: "󰇊 ", off_oneshot_label: "󱅊 ", on_style: (fg: "blue"), oneshot_style: (fg: "blue"),)))),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Status(Crossfade)), on_style: (fg: "blue"), oneshot_style: (fg: "blue"), default: (kind: Text("󰴽"))),
+                    (kind: Text(" ]"), style: (fg: "blue")),
+                ],
+            ),
+
+            // ---------- Row2 ----------
+            (
+                left: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Song(Bits())),default: (kind: Text(" "))),
+                    (kind: Text(" bit")),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Status(Bitrate)),default: (kind: Text(" "))),
+                    (kind: Text(" kbps")),
+                    (kind: Text(" ]"), style: (fg: "blue")),
+                ],
+                center: [
+                    (kind: Property(Song(Artist)), default: (kind: Text("Unknown Artist"))),
+                ],
+                right: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Status(QueueTimeRemaining(separator: " ")))),
+                    (kind: Text(" / "), style: (fg: "blue")),
+                    (kind: Property(Status(QueueTimeTotal(separator: " ")))),
+                    (kind: Text(" 󱎫")),
+                    (kind: Text(" ]"), style: (fg: "blue")),
+                ],
+            ),
+
+            // ---------- Row3 ----------
+            (
+                left: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Song(SampleRate())),default: (kind: Text(" "))),
+                    (kind: Text(" Hz")),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Song(Position)), default: (kind: Text("0"))),
+                    (kind: Text(" / "), style: (fg: "blue")),
+                    (kind: Property(Status(QueueLength()))),
+                    (kind: Text(" 󰴍")),
+                    (kind: Text(" ]"), style: (fg: "blue"))
+                ],
+                center: [
+                    (kind: Property(Song(Album)), default: (kind: Text("Unknown Album"))),
+                ],
+                right: [
+                    (kind: Text("[ "), style: (fg: "blue")),
+                    (kind: Property(Song(Other("date"))), default: (kind: Text("Unknown Date"))),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Song(Track)), default: (kind: Text("0"))),
+                    (kind: Text(" / "), style: (fg: "blue")),
+                    (kind: Property(Song(Disc)), default: (kind: Text("0"))),
+                    (kind: Text(" 󰥠")),
+                    (kind: Text(" | "), style: (fg: "blue")),
+                    (kind: Property(Song(Other("genre"))), default: (kind: Text("Unknown Genre"))),
+                    (kind: Text(" ]"), style: (fg: "blue")),
+                ]
+            ),
+        ],
+    ),
+)
