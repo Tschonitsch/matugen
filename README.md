@@ -20,6 +20,7 @@ This configuration currently provides templates for:
 * **rmpc**
 * **OpenCode**
 * **Discord** — Vesktop
+* **Spicetify** — Text Theme
 
 
 ## OpenRGB

@@ -66,3 +66,10 @@ post_hook = 'pkill -SIGUSR1 nvim || true'
 [templates.obsidian]
 input_path = '~/.config/matugen/templates/obsidian.css'
 output_path = '~/Documents/Obsidian/.obsidian/themes/Matugen/theme.css'
+
+# ---------- Spicetify ----------
+[templates.spicetify]
+input_path = '~/.config/matugen/templates/spicetify.ini'
+output_path = '~/.config/spicetify/Themes/text/color.ini'
+post_hook = 'spicetify -q refresh || true'
+# ---------- Spicetify ----------
